@@ -1,0 +1,53 @@
+/* v051-crest.css — H9 plain brass open-ring crest & calm Cabinet portrait row (décor only, zero buttons) */
+
+.v-crest {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  margin-right: 6px;
+  opacity: 0.9;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.v-crest--watermark {
+  width: 28px;
+  height: 28px;
+  opacity: 0.35;
+}
+
+/* Cabinet mode: Claudia + three governor heads in one calm inline row (zero extra height at 1280x720, zero dashboard) */
+.v-cabinet-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  max-width: 100%;
+  padding: 0;
+  margin: 0 0 0 8px;
+  line-height: 1;
+}
+
+.v-cabinet-head {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(216, 180, 106, 0.28);
+  opacity: 0.58;
+  transition: opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.v-cabinet-head--claudia {
+  width: 32px;
+  height: 32px;
+  opacity: 0.96;
+  border-color: rgba(242, 220, 155, 0.72);
+}
+
+.v-cabinet-head.is-active {
+  opacity: 1;
+  border-color: #d8b46a;
+  box-shadow: 0 0 0 2px rgba(216, 180, 106, 0.26);
+}

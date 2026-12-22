@@ -1,0 +1,7 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "The Word of Ptah - UE5 native twin of the integer likeness kernel (byte-identical C99 source to the browser Wasm build). (c) 2026 Douglas P. Stoothoff.",
+  "Modules": [{"Name": "TheWordOfPtah", "Type": "Runtime", "LoadingPhase": "Default"}]
+}

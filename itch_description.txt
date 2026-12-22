@@ -1,0 +1,25 @@
+THE WORD OF PTAH
+Evercookie Saga III
+
+Once in a generation the Core sends a Speaker to a living world. You are the Speaker. You may say one word, or none.
+
+A word helps. It also makes them a little more like us.
+Silence costs nothing you can see from here. It costs them.
+And the report you are working from was made from the last report.
+
+Twelve visits. Four words. One world, and a different one every time.
+
+- Turn the world with the mouse and come closer with the wheel.
+- Three governors who disagree with each other, and are each right about something.
+- Five endings, and they depend on what kind of visitor you were.
+- Eighty recordings by Douglas P. Stoothoff, and a cabinet of two hundred old pieces.
+
+CONTROLS
+1 to 4 say a word. 5 say nothing, and read the original. Up and down choose a trait. Enter lets a generation pass.
+L looks closer at the world. T shows how likeness is measured. Esc pauses, and keeps your journey. M mutes.
+
+CREDITS
+Direction and recordings: Douglas P. Stoothoff. Code, pictures and most of the words: AI models, under his direction; the logbook says which.
+Claudia is an open character by anabology (claudia.gallery). She is fan work, not affiliated with or endorsed by Anthropic.
+Old pieces: public-domain compositions, credited one by one in the game's files. Libraries: three.js and Phaser (MIT).
+Made for the Honest AI Jam. © 2026 Douglas P. Stoothoff.

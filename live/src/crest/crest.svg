@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Outer-world stewardship crest: plain brass open ring">
+  <defs>
+    <linearGradient id="ptah-brass" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#f2dc9b" />
+      <stop offset="48%" stop-color="#d8b46a" />
+      <stop offset="100%" stop-color="#9e7a38" />
+    </linearGradient>
+    <linearGradient id="ptah-brass-inner" x1="88%" y1="92%" x2="12%" y2="8%">
+      <stop offset="0%" stop-color="#ebd28c" />
+      <stop offset="55%" stop-color="#b89248" />
+      <stop offset="100%" stop-color="#7c5e27" />
+    </linearGradient>
+  </defs>
+  <!-- Plain open brass ring (H9 minutes: no sprout, no tide, no conquest motif) -->
+  <circle cx="32" cy="32" r="22" fill="none" stroke="url(#ptah-brass)" stroke-width="6.5" />
+  <circle cx="32" cy="32" r="22" fill="none" stroke="url(#ptah-brass-inner)" stroke-width="1.4" opacity="0.72" />
+  <circle cx="32" cy="32" r="25.2" fill="none" stroke="#fff2c6" stroke-width="0.7" opacity="0.45" />
+</svg>

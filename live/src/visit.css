@@ -1,0 +1,223 @@
+/* visit.css: the visit itself, plain. Colours and faces come from the shell's theme. */
+html, body { margin: 0; height: 100%; background: var(--sh-ground); color: var(--sh-ink); font: 17px/1.5 var(--sh-face); }
+#game { position: fixed; inset: 0 0 var(--sh-bar) 0; overflow: auto; overflow-x: auto; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); grid-template-rows: auto 1fr; gap: 14px 36px; padding: 18px clamp(16px, 4vw, 48px); box-sizing: border-box; }
+#game :is(h2, p, ol, ul) { margin: 0; padding: 0; }
+.v-top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; border-bottom: 1px solid var(--sh-line); padding-bottom: 10px; }
+.v-top h2 { font-size: 24px; font-weight: 400; color: var(--sh-lead); }
+.v-top span { color: var(--sh-dim); }
+.v-top b { font: 17px var(--sh-plain); color: var(--sh-ink); }
+.v-top button { margin-left: auto; }
+#game .v-top .v-like { margin: 0; padding: 0 5px; font: 17px var(--sh-plain); border-color: transparent; border-bottom-color: var(--sh-line); background: none; }
+.sh-panel .v-tape { margin: 0; max-width: 100%; overflow-x: auto; padding: 8px 16px; font: 13px/1.25 var(--sh-plain); color: var(--sh-cool); background: var(--sh-card); border: 1px solid var(--sh-line); }
+.sh-panel .v-ran { color: var(--sh-lead); }
+#game button { font: inherit; font-size: 16px; color: var(--sh-ink); background: var(--sh-card); border: 1px solid var(--sh-line); border-radius: var(--sh-round); padding: 8px 14px; text-align: left; cursor: pointer; }
+#game button:hover:not(:disabled) { border-color: var(--sh-lead); }
+#game button:disabled { color: var(--sh-dim); cursor: default; }
+#game :is(button, input):focus-visible { outline: 2px solid var(--sh-lead); outline-offset: 2px; }
+
+/* ── the pictures. Each frame is there only when views.js names something to hang in it ── */
+.v-ground, .v-sky { display: none; position: relative; overflow: hidden; background: #000; }
+.has-ground .v-ground { display: block; aspect-ratio: 16 / 9; border: 1px solid var(--sh-line); }
+.has-orbit .v-sky { display: block; flex: 1 1 160px; min-height: 132px; }
+.v-orbit, .v-plate { position: absolute; inset: 0; }
+.has-orbit .v-sky { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.has-orbit .v-sky.v-held { cursor: grabbing; }
+#game .v-look { position: absolute; right: 8px; bottom: 8px; padding: 3px 9px; font-size: 14px; background: color-mix(in srgb, var(--sh-card) 82%, transparent); }
+.v-look kbd { font: 12px var(--sh-plain); color: var(--sh-dim); }
+.v-names, .v-tell, .v-hint { display: none; }
+.reading .v-look { visibility: hidden; }
+/* The world, filling the screen above the music bar. */
+.gazing .v-sky { position: fixed; inset: 0 0 var(--sh-bar) 0; z-index: 20; }
+.gazing .v-plate { visibility: hidden !important; }
+.gazing .v-look { visibility: visible !important; }
+.gazing :is(.v-names, .v-tell, .v-hint) { display: block; }
+.v-names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#game .v-name { position: absolute; transform: translate(-50%, -50%); padding: 2px 10px; font-size: 16px; pointer-events: auto; background: color-mix(in srgb, var(--sh-ground) 72%, transparent); transition: opacity 160ms; }
+#game .v-name.v-behind { opacity: 0.28; }
+#game .v-name.v-on { border-color: var(--sh-lead); color: var(--sh-lead); opacity: 1; }
+#game .v-hint { position: absolute; left: 18px; bottom: 14px; font-size: 15px; color: var(--sh-dim); pointer-events: none; }
+#game .v-tell { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-size: 19px; pointer-events: none; }
+/* The plate is always there under the glass, so it has its size; it is seen while a line of it is being read. */
+.v-plate { visibility: hidden; }
+.reading.has-plate .v-plate { visibility: visible; }
+.v-ground canvas, .v-sky canvas { display: block; }
+.v-left { position: relative; }
+.v-thing { position: absolute; transform: translate(-50%, -150%); padding: 1px 9px; font-size: 15px; background: color-mix(in srgb, var(--sh-ground) 84%, transparent); border: 1px solid var(--sh-line); border-radius: var(--sh-round); pointer-events: none; }
+.v-thing:empty { display: none; }
+@media (min-width: 901px) {
+  /* The place takes the height the eight traits leave it, and the left column takes its width from the place. */
+  .has-ground { --v-col: min(43vw, calc((100vh - var(--sh-bar) - 396px) * 16 / 9)); }
+  .has-ground #game { grid-template-columns: var(--v-col) minmax(0, 1fr); }
+  .has-ground .v-left { gap: 9px; }
+  .has-ground .v-trait { padding: 0 8px; min-height: 24px; gap: 10px; }
+  .has-ground .v-bar { height: 12px; }
+  .has-ground .v-traits legend { padding-bottom: 2px; }
+  /* The words and what was said keep their room when they are spent, so the world above them holds still. */
+  .has-orbit .v-said { min-height: 186px; gap: 6px; }
+  .has-orbit .v-said .v-voice { font-size: 16px; }
+  .has-orbit .v-acts { min-height: 170px; align-content: start; }
+  .has-orbit #game .v-acts button { padding: 6px 12px; }
+  /* The room is heard beside the place it sits in, under the same header, and not in front of it. */
+  .has-ground .v-beside { top: 72px; left: calc(clamp(16px, 4vw, 48px) + var(--v-col) + 18px); border-left: 1px solid var(--sh-line); }
+}
+
+.v-left, .v-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.v-traits { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1px; }
+.v-traits legend { padding: 0 0 6px; color: var(--sh-dim); font-size: 15px; }
+.v-trait { display: grid; grid-template-columns: 5.4em minmax(0, 1fr) 2.6em 10.5em; gap: 12px; align-items: center; padding: 5px 8px; border: 1px solid transparent; border-radius: var(--sh-round); cursor: pointer; }
+.v-trait:hover { background: var(--sh-card); }
+.v-trait:has(input:checked) { border-color: var(--sh-lead); background: var(--sh-card); }
+.v-trait:has(input:focus-visible) { outline: 2px solid var(--sh-lead); outline-offset: 2px; }
+.v-trait input { position: absolute; opacity: 0; pointer-events: none; }
+.v-trait output { font: 16px var(--sh-plain); text-align: right; }
+.v-trait small { font-size: 14px; color: var(--sh-dim); }
+.v-bar { position: relative; height: 16px; background: var(--sh-card); border: 1px solid var(--sh-line); }
+.v-bar i { position: absolute; inset: 0 auto 0 0; background: var(--sh-cool); }
+.v-bar u, .v-bar s { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; }
+.v-bar u { background: var(--sh-ink); }
+.v-bar s { background: var(--sh-lead); }
+.v-key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--sh-dim); }
+.v-key span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; background: var(--c); }
+.v-key span.v-thin::before { width: 2px; height: 14px; }
+
+.v-said { font-size: 19px; line-height: 1.4; display: grid; gap: 7px; align-content: start; }
+.v-plain { font-size: 16px; color: var(--sh-dim); }
+.v-voice { display: flex; gap: 11px; align-items: flex-start; font-size: 17px; line-height: 1.38; }
+.v-voice img { flex: none; margin-top: 2px; border: 1px solid var(--sh-line); border-radius: var(--sh-round); }
+.sh-card > .v-voice { max-width: 62ch; }
+.v-room strong { display: flex; align-items: center; gap: 9px; }
+.v-room strong img { width: 26px; height: 26px; border-radius: var(--sh-round); }
+.v-voice b { font-weight: 400; color: var(--sh-cool); }
+.v-voice small { font-size: 15px; color: var(--sh-dim); }
+.v-voice q { quotes: '“' '”'; }
+.v-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.v-acts button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
+.v-acts button small { grid-column: 1 / -1; }
+.v-acts .v-wide, .v-acts .v-next { grid-column: 1 / -1; }
+.v-acts kbd { font: 14px var(--sh-plain); color: var(--sh-dim); }
+.v-acts small { font-size: 14px; color: var(--sh-dim); }
+#game .v-acts .v-next { display: block; justify-self: start; border-color: var(--sh-lead); }
+
+.v-room { width: min(760px, 100%); display: grid; gap: 10px; justify-items: start; }
+.sh-panel .v-room > button:has(strong) { display: grid; gap: 2px; padding: 6px 12px; text-align: left; font-size: 15px; line-height: 1.38; }
+.v-beside { padding: 12px 18px; }
+.v-beside .v-room { gap: 8px; }
+.sh-panel.v-beside h2 { font-size: 24px; }
+.v-beside .v-voice { font-size: 16px; }
+.v-room .v-voice img { width: 34px; height: 34px; }
+.v-room > button + .v-voice { margin-top: 2px; }
+.v-room button strong { font-weight: 400; color: var(--sh-cool); }
+.v-room button small { font-size: 14px; color: var(--sh-lead); }
+.v-table { border-collapse: collapse; font: 15px/1.5 var(--sh-plain); font-variant-numeric: tabular-nums; }
+.v-table :is(th, td) { font-weight: 400; padding: 1px 12px; text-align: right; }
+.v-table th { color: var(--sh-dim); }
+.v-table .v-off { color: var(--sh-warn); }
+.v-scroll { max-width: 100%; overflow-x: auto; }
+.v-end { display: grid; grid-template-columns: auto minmax(0, 560px); gap: 14px 44px; align-items: center; }
+.v-end > div:last-child { display: grid; gap: 14px; }
+@media (max-width: 900px) { .v-end { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.v-portrait { float: right; height: min(66vh, 560px); aspect-ratio: 3 / 4; object-fit: cover; margin: 0 0 12px 40px; border: 1px solid var(--sh-line); }
+@media (max-width: 900px) { .v-portrait { float: none; display: block; height: 34vh; margin: 0; } .v-title h1 { margin-top: 18px !important; } }
+.v-title h1 { margin: 12vh 0 0; font-size: clamp(40px, 8vw, 92px); line-height: 1.02; font-weight: 400; color: var(--sh-lead); text-wrap: balance; }
+.v-title .v-sub { font-size: 24px; }
+.v-title > p, .v-title > .v-voice { margin-top: 18px; }
+.v-title .v-voice img { display: none; }
+.v-made-page { max-width: min(72ch, 100%); }
+.v-made-kicker { letter-spacing: 0.04em; text-transform: uppercase; color: var(--sh-dim); margin: 0 0 8px !important; }
+.v-made { max-width: 62ch; margin: 12px 0 18px !important; }
+.v-lines-wrap { max-width: 100%; overflow: auto; overflow-x: auto; overflow-y: auto; margin: 8px 0 0; }
+.v-lines { border-collapse: collapse; font: 16px/1.5 var(--sh-plain); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v-lines :is(td, th) { font-weight: 400; padding: 1px 22px 1px 0; text-align: right; }
+.v-lines :is(td, th):first-child { text-align: left; white-space: normal; }
+.v-lines th { color: var(--sh-dim); }
+.v-lines .v-sum td { border-top: 1px solid var(--sh-line); color: var(--sh-lead); }
+.v-how { display: grid; gap: 12px; padding: 0; list-style: none; margin: 18px 0; }
+.sh-panel .v-how li { max-width: 62ch; }
+@media (max-width: 900px) {
+  #game { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; }
+  .v-trait { grid-template-columns: 5em minmax(0, 1fr) 2.4em; }
+  .v-trait small { grid-column: 1 / -1; }
+}
+
+/* ── H9: the cabinet's row of heads (gemini's crest.css draws them), and the Speaker beside the word she was sent to say ── */
+.v-table-heads:empty { display: none; }
+.v-table-heads { align-self: center; margin: -6px 0; line-height: 0; }
+.v-top .v-crest { margin-right: 7px; }
+.v-speaker-act { align-items: center; font-size: inherit; }
+.v-speaker-act img { margin-top: 0; border-color: var(--sh-lead); }
+.v-comes-to { color: var(--sh-lead); }
+.v-end > div:last-child { gap: 10px; }
+.v-end .v-voice { line-height: 1.32; }
+
+/* ── v0.52 (claude): plain words, the first-visit guide, and phones ── */
+.v-trait { grid-template-columns: 8.4em minmax(0, 1fr) 2.6em 9.6em; }
+.v-trait-name i { margin-left: 0.45em; font: 13px var(--sh-face); font-style: normal; color: var(--sh-dim); }
+.v-trait.v-trouble small { color: var(--sh-warn); }
+.v-top small { font-size: 13px; color: var(--sh-dim); }
+.v-problem { font-size: 17px; font-weight: 600; }
+.v-said .v-voice small { color: var(--sh-dim); }
+.v-acts button > span[title], .v-acts small[title] { cursor: help; }
+.v-right { position: relative; }
+.v-guide { z-index: 15; display: grid; gap: 8px; padding: 12px 16px; background: var(--sh-card); border: 1px solid var(--sh-lead); border-radius: var(--sh-round); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55); font-size: 16px; line-height: 1.42; }
+.has-orbit .v-guide:not(.v-guide-low) { position: absolute; top: 0; left: 0; right: 0; min-height: 132px; }
+.v-guide header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.v-guide strong { font-weight: 400; color: var(--sh-lead); font-size: 18px; }
+.v-guide small { color: var(--sh-dim); font-size: 13px; }
+.v-guide p { margin: 0; }
+.v-guide footer { display: flex; gap: 8px; flex-wrap: wrap; }
+#game .v-guide button { padding: 4px 12px; font-size: 15px; }
+#game .v-guide .v-guide-next { border-color: var(--sh-lead); }
+.v-lit { outline: 2px solid var(--sh-lead); outline-offset: 3px; border-radius: var(--sh-round); }
+.v-room > .v-plain:first-child { color: var(--sh-ink); }
+.sh-panel .v-room > button.v-position { display: grid; gap: 4px; padding: 8px 12px; text-align: left; font-size: 15px; line-height: 1.38; width: 100%; }
+.v-position strong { font-weight: 400; font-size: 17px; color: var(--sh-lead); }
+.v-position strong kbd { margin-right: 4px; }
+.v-position > small { font-size: 14px; color: var(--sh-ink); }
+.v-position .v-voice { font-size: 14px; color: var(--sh-dim); }
+.v-position .v-voice img { width: 26px; height: 26px; }
+.v-position .v-voice b { font-weight: 400; color: var(--sh-cool); }
+.sh-panel .sh-score[data-label]::before { content: attr(data-label) ' '; font: 15px var(--sh-face); color: var(--sh-dim); vertical-align: middle; }
+.v-comes-to { color: var(--sh-lead); }
+.sh-card > .v-end { gap: 10px 40px; }
+.v-end > div:last-child { gap: 9px; }
+@media (min-width: 901px) {
+  .has-orbit .v-said { min-height: 0; }
+  .has-orbit .v-acts { min-height: 0; }
+  /* The world holds still: its picture keeps one height whatever is said under it. */
+  body:not(.gazing).has-orbit .v-sky { flex: none; height: clamp(132px, calc(100vh - 560px), 300px); }
+}
+/* Phones and narrow windows: one column, the problem and the buttons before the traits, nothing wider than the screen. */
+@media (max-width: 900px) {
+  #game { padding: 12px 12px 16px; gap: 12px; }
+  .v-top { gap: 4px 14px; }
+  .v-top h2 { font-size: 20px; }
+  .v-top button { margin-left: 0; }
+  .v-top { order: -2; }
+  .v-right { order: -1; }
+  body:not(.gazing).has-orbit .v-sky { flex: none; height: 150px; min-height: 0; }
+  .v-acts { grid-template-columns: minmax(0, 1fr); }
+  .v-trait { grid-template-columns: 7.6em minmax(0, 1fr) 2.4em; padding: 6px; }
+  .has-orbit .v-guide:not(.v-guide-low), .v-guide { position: static; min-height: 0; box-shadow: none; }
+  .v-end { justify-items: start; }
+  .sh-panel .v-room > button.v-position { font-size: 15px; }
+}
+@media (max-width: 900px) {
+  .sh-splash .sh-foot { flex-wrap: wrap; gap: 8px; }
+  .sh-splash .sh-dots { margin-left: 0; flex-wrap: wrap; width: 100%; }
+  .sh-panel .sh-hall :is(th, td) { padding: 0 5px; font-size: 13px; }
+}
+/* A phone held sideways: the music bar keeps to one line, so the game has the height. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mb { flex-wrap: nowrap; }
+  .mb-title { max-width: 26vw; }
+  .mb-album, .mb-tags, .mb-note { display: none; }
+  .mb input[type=range] { width: 60px; }
+  .mb { gap: 6px; }
+  body:not(.gazing).has-orbit .v-sky { height: 120px; }
+}
+@media (hover: none) and (pointer: coarse) {
+  #game kbd, .sh-panel kbd, .v-keys, .sh-pages-keys { display: none; }
+  .sh-panel .sh-dots button { width: 26px; }
+  #game button, .sh-panel button { min-height: 44px; }
+}

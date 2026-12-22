@@ -1,0 +1,28 @@
+{
+  "source": [
+    "README.md",
+    "ROADMAP.md",
+    "AGENTS.md",
+    "CHECKLIST.md",
+    "VERSION",
+    "package.json",
+    "itch_description.txt",
+    "tools",
+    "desktop",
+    "lang",
+    "kernel",
+    "ue5",
+    "build"
+  ],
+  "archive_extra": [
+    "_playbooks",
+    "promo",
+    "package-lock.json"
+  ],
+  "never": [
+    "docs/",
+    "swarm/",
+    "WE COME IN PEACE premise.txt"
+  ],
+  "why_never": "Working notes, the team mail and a saved web page. None of it is for publication."
+}

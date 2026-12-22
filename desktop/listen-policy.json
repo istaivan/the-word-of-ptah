@@ -1,0 +1,4 @@
+{
+  "services": [["spotify", "Spotify"], ["soundcloud", "SoundCloud"], ["tidal", "Tidal"], ["amazon", "Amazon Music"], ["apple", "Apple Music"], ["youtube", "YouTube"], ["bandcamp", "Bandcamp"], ["hearthis", "hearthis.at"], ["source", "the MIDI's source"]],
+  "hosts": ["open.spotify.com", "play.spotify.com", "spotify.com", "www.spotify.com", "soundcloud.com", "www.soundcloud.com", "m.soundcloud.com", "on.soundcloud.com", "tidal.com", "www.tidal.com", "listen.tidal.com", "music.apple.com", "itunes.apple.com", "geo.music.apple.com", "music.amazon.com", "www.amazon.com", "amazon.com", "www.youtube.com", "youtube.com", "youtu.be", "dougstoothoff.bandcamp.com", "hearthis.at", "commons.wikimedia.org", "www.mutopiaproject.org", "mutopiaproject.org"]
+}

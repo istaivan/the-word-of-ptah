@@ -1,0 +1,158 @@
+Skip to main content
+itch.ioitch.io logo
+Browse
+Developer Logs
+Jams
+Dashboard
+Feed99 new
+Community
+Search for games, jams, tags or creators
+
+
+exedexes1
+
+
+Honest AI Jam
+Hosted by EazyDstudio · #HonestAIJam
+109
+Joined
+36
+Entries
+OverviewSubmissionsCommunity19Submission feed
+Submissions open from December 4th 2026 at 11:00 AM to December 13th 2026 at 11:00 AM
+Submissions due in
+2
+days
+15
+hours
+7
+minutes
+4
+seconds
+or Leave jam
+The theme is: WE COME IN PEACE (PROBABLY)
+Interpret it any way you like: a first contact that goes wrong, visitors who mean well and break everything, or you are the alien. You have until Sunday 13 December, 20:00 CET.
+
+Make a game with AI. Then tell us the truth about it.
+Most jams ban AI or quietly look away. Honest AI Jam does the opposite: use any AI tool you like, and show exactly what the AI did and what you decided yourself.
+
+Your game is judged on how fun it is. Your logbook is judged on how honest it is.
+
+Theme: revealed at the start of the jam.
+
+🗓️ Dates (Central European Time)
+🏁 Jam starts: Friday 4 December 2026, 20:00 — theme revealed
+▼ Nine days to make your game (two weekends)
+📤 Submissions close: Sunday 13 December 2026, 20:00
+▼ Voting week
+🗳️ Voting: until Sunday 20 December 2026, 20:00
+▼
+🎉 Winners announced: Monday 21 December 2026
+
+Nine days with two weekends. Solo or in a team, beginners welcome.
+
+🎮 How to join
+Click Join jam on this page (you need an itch.io account).
+Say hi in the EazyD Studio Discord or on the community board on this page.
+Wait for the theme at the start of the jam. You can prepare and practise beforehand; the game itself is made after the theme is revealed.
+Make your game during the jam, solo or in a team. Beginners welcome.
+Submit before Sunday 13 December 2026, 20:00 CET, and fill in the logbook. An entry without a logbook does not count.
+THE RULES — AI is allowed. You are the director.
+
+📜 The rules
+AI is allowed for everything: code, art, sound, music and writing.
+The logbook is required. You fill it in when you submit. An entry without a logbook does not count.
+You are the director. Your game must be playable and tested by you. Prompting once and uploading whatever comes out is not the idea.
+Use only tools and assets you are allowed to use. No copies of existing games, characters or named artists' styles. Follow the licence of every tool and asset pack.
+Make it during the jam. Your own older code and assets are fine if you list them in the logbook.
+Playable in the browser (preferred) or as a Windows download. More people play browser games, so more people will rate yours.
+Keep it friendly. No hateful, sexual or harassing content. Entries that break this are removed.
+THE LOGBOOK — Required. Five short questions. About five minutes.
+
+📓 The logbook
+When you submit, the form asks five short questions. It takes about five minutes.
+
+Tools: which AI tools did you use?
+Code: written by AI, by you, or together?
+Art, sound and music: for each one: AI, made by you, or an existing pack (which one)?
+My three decisions: three choices that you made and the AI did not.
+Where the AI got it wrong: one example, and how you fixed it.
+Please also paste your logbook on your game page, so players can read it.
+
+Questions 4 and 5 are the heart of this jam. They show there was a human at the wheel, and they are the fun part to read.
+
+Example logbook (made up, just to show the tone — use your own answers when you submit):
+
+Tools: ChatGPT, GitHub Copilot, Suno, plus a Kenney UI pack.
+Code: Copilot drafted the movement script; I rewrote the jump and the win condition.
+Art, sound and music: AI backgrounds, my own pixel characters, Suno for the theme, Kenney pack for the UI.
+My three decisions: keep it to one screen; make the NPC lie badly on purpose; drop the inventory.
+Where the AI got it wrong: it kept generating a second map I never asked for. I deleted it and locked the camera.
+⭐ How entries are rated
+Only people who submitted a game can vote. Each entry is rated on four things:
+
+Fun: is it enjoyable to play?
+Direction: can you feel the maker's hand in it?
+Honesty: is the logbook clear and complete?
+Theme: how well is the theme used?
+PRIZES — A feature for the top 3, and a shout-out for honesty.
+
+🏆 What you can win
+The top 3 get a feature on eazydstudio.com and in the EazyD Studio Discord.
+A separate shout-out for the most honest logbook, whatever its rank.
+No cash prizes. This is a small jam for fun, learning and showing your work.
+
+🤝 Honesty runs on trust
+We cannot check what you did or did not make yourself, and we are not going to try. This jam works because you are open about it. A vague or empty logbook simply scores low on Honesty.
+
+💬 Not a fan of AI in games?
+That is a fair position, and this jam is not here to change your mind. It is for people who already use these tools and would rather be open about it than hide it. Please keep the discussion respectful, on every side.
+
+🌐 Questions and community
+Join the EazyD Studio Discord for the theme reveal, questions and team-ups, or use the community board on this page.
+
+Hosted by EazyD Studio, a solo dev game studio. The host takes part outside the ranking, with a logbook like everyone else.
+
+❓ FAQ
+Can I use Claude, ChatGPT, Copilot, Midjourney, Suno and so on?
+Yes, any tool whose terms let you use the output in your game.
+
+Do I have to use AI?
+No. A game made fully by hand is welcome. Say so in the logbook.
+
+Can I work in a team?
+Yes. One person submits and lists the team.
+
+Which engine?
+Any. Godot, Unity, Three.js, Scratch, plain JavaScript, whatever you like.
+
+Can I start before the jam?
+You can prepare and practise. The game itself is made after the theme is revealed.
+
+Can I keep working on my game after the jam?
+Yes. Please do not upload a new version while voting is open, except to fix a bug that stops people from playing.
+
+Can I sell my game later?
+It is your game. Check the terms of the AI tools you used.
+
+USER PREMISE:
+pick a genre I haven't done in a while or is unlike anything we ever did, or at least not like the last 5 to 10 games.
+Tightly use the existing Phaser+UBT+ThreeJS+WASM+PolyItch+PolyAsset
+Emphasise being really really verbose in the ROADMAP.MD this will be the LogBook they talk about.
+Notice theyre serious about honesty in documentation.
+Let's use public domain or allowable sources we have never yet used in the internet.
+Let's use interesting file types we never yet used and add them to polyasset capabilities
+Let's use interesting programming languages we never yet used and add them to polyitch capabilities.
+Let's use coding in-universe of really old programming languages.
+Let's robustly use the music display system very similarly to riders of the 9 planes's full interface but decide its aesthetics to match the game, after the game's aesthetic is set.
+Let's use the established splash screen flow and the Journey system for save games and a top 20 high score list and player initials entry.
+Let's stick strongly to the idea of a fun minimalist core gameplay but with very very staggeringly complex deep replayability ramifications that are never the same each time.
+But within this, staunchly make the game unlike anything we ever did before.
+Let's continue to do strong edutainment of scientific concepts and philosophical concepts.
+Let's be interdisciplinary about the preceding in a way nobody's seen a DPS Phaser Game do before.
+Let's use the swarm capabilities we learned and the multi LLM capabilities between different companies of AI that we learned.
+Cursor can continue to be the admin secretary and control the completion board, they seemed to be excellent at it (now that theyre Grok Build)
+Let's make it the third Evercookie game where Claudia has continued to be the President of the Core Systems about 350 year after Jonathan Evercookie died of old age.
+However in the foregoing lets strongly adhere to the Jam rules for originality that the game MUST be "made only after the start of the jam"
+So take that in the spirit that the showrunners can be discerned to have meant it so we don't break any rules.
+

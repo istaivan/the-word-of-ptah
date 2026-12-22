@@ -1,0 +1,16 @@
+L3
+module=TheWordOfPtah
+engine=5.8
+rc=0
+result=Succeeded
+duration_s=283.40
+command="C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat" TheWordOfPtahEditor Win64 Development "-Project=D:\DPS Phaser Projects\WE COME IN PEACE Honest AI Jam December 2026\swarm\staging\gemini\ue5\TheWordOfPtah.uproject" -WaitMutex
+dll=D:\DPS Phaser Projects\WE COME IN PEACE Honest AI Jam December 2026\swarm\staging\gemini\ue5\Binaries\Win64\UnrealEditor-TheWordOfPtah.dll
+dll_bytes=85504
+dll_sha256=a02b1146a6be208bde8e0dcb596c11dd6b1a8e6dba1f289b8d11bc68110f0bbf
+dll_mtime=2026-12-10T22:56:54
+modules=D:\DPS Phaser Projects\WE COME IN PEACE Honest AI Jam December 2026\swarm\staging\gemini\ue5\Binaries\Win64\UnrealEditor.modules
+target=D:\DPS Phaser Projects\WE COME IN PEACE Honest AI Jam December 2026\swarm\staging\gemini\ue5\Binaries\Win64\TheWordOfPtahEditor.target
+kernel=swarm/staging/gemini/kernel/ptah_kernel.c (byte-identical copy compiled natively; sha256=4449960896d73a1e1821ecb7ca3ffdf6655487ef7157d465b0ab30335c73a4e6)
+kernel_check=node swarm/staging/gemini/ue5/check_ue5_twin.mjs -> PROBE OK 4/4
+checked=2026-12-10T22:57:10 PST

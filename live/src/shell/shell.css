@@ -1,0 +1,218 @@
+/* shell.css: splash, Journeys, Hall, initials and the music bar.
+   The look is the custom properties below. Set them with applyTheme(); nothing else here names a colour. */
+:root {
+  color-scheme: dark;           /* the browser's own scrollbars and fields. A light theme sets this to light */
+  --sh-ink: #efe6d2;            /* words */
+  --sh-dim: #b3a98f;            /* quieter words */
+  --sh-ground: #0d1420;         /* behind everything */
+  --sh-card: #141e2e;           /* a panel */
+  --sh-line: #3b4a5f;           /* edges */
+  --sh-lead: #e3b04b;           /* the one that matters: current, chosen, go */
+  --sh-cool: #7fd0c8;           /* the second voice: track titles, lit rows */
+  --sh-warn: #e2725b;
+  --sh-face: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --sh-plain: ui-monospace, 'DejaVu Sans Mono', Consolas, monospace;
+  --sh-round: 2px;
+  --sh-bar: 0px;                /* the music bar's height. The bar sets it; panels stop above it */
+}
+
+.sh-panel { position: fixed; inset: 0 0 var(--sh-bar) 0; z-index: 30; display: flex; flex-direction: column; box-sizing: border-box; overflow: auto; overflow-x: auto; overflow-y: auto; color: var(--sh-ink); font: 17px/1.5 var(--sh-face); background: var(--sh-ground); outline: none; }
+.sh-panel *, .mb * { box-sizing: border-box; }
+/* House rule: any text too tall or too wide gets both scrollbars, never clipped without a way through. */
+.sh-scroll { overflow: auto; overflow-x: auto; overflow-y: auto; max-width: 100%; min-width: 0; min-height: 0; }
+.sh-panel, .sh-page, .sh-scroll, #game, .v-scroll, .v-lines-wrap, .v-tape {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sh-lead) var(--sh-card);
+}
+.sh-panel::-webkit-scrollbar, .sh-page::-webkit-scrollbar, .sh-scroll::-webkit-scrollbar,
+#game::-webkit-scrollbar, .v-scroll::-webkit-scrollbar, .v-lines-wrap::-webkit-scrollbar, .v-tape::-webkit-scrollbar {
+  width: 10px; height: 10px;
+}
+.sh-panel::-webkit-scrollbar-thumb, .sh-page::-webkit-scrollbar-thumb, .sh-scroll::-webkit-scrollbar-thumb,
+#game::-webkit-scrollbar-thumb, .v-scroll::-webkit-scrollbar-thumb, .v-lines-wrap::-webkit-scrollbar-thumb, .v-tape::-webkit-scrollbar-thumb {
+  background: var(--sh-lead); border-radius: var(--sh-round); border: 2px solid var(--sh-card);
+}
+.sh-panel::-webkit-scrollbar-track, .sh-page::-webkit-scrollbar-track, .sh-scroll::-webkit-scrollbar-track,
+#game::-webkit-scrollbar-track, .v-scroll::-webkit-scrollbar-track, .v-lines-wrap::-webkit-scrollbar-track, .v-tape::-webkit-scrollbar-track {
+  background: var(--sh-card);
+}
+
+.sh-card > * { flex: none; }
+.sh-card { align-items: center; justify-content: safe center; gap: 12px; padding: 20px; }
+.sh-panel h2 { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.2; color: var(--sh-lead); text-wrap: balance; }
+.sh-panel p { margin: 0; max-width: 62ch; }
+.sh-small { font-size: 15px; color: var(--sh-dim); }
+.sh-say { min-height: 1.5em; color: var(--sh-cool); text-align: center; }
+
+.sh-panel button { font: inherit; font-size: 16px; color: var(--sh-ink); background: var(--sh-card); border: 1px solid var(--sh-line); border-radius: var(--sh-round); padding: 7px 14px; cursor: pointer; }
+.sh-panel button:hover:not(:disabled) { border-color: var(--sh-lead); }
+.sh-panel button:disabled { cursor: default; color: var(--sh-dim); }
+.sh-panel button.sh-go { border-color: var(--sh-lead); }
+.sh-panel button.sh-armed { border-color: var(--sh-warn); color: var(--sh-warn); }
+.sh-panel :is(button, input, textarea, a):focus-visible { outline: 2px solid var(--sh-lead); outline-offset: 2px; }
+.sh-panel kbd { font: 13px/1 var(--sh-plain); color: var(--sh-dim); }
+.sh-panel :is(input[type=text], textarea) { font: 16px/1.4 var(--sh-plain); color: var(--sh-ink); background: var(--sh-ground); border: 1px solid var(--sh-line); border-radius: var(--sh-round); padding: 8px 10px; }
+.sh-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+
+.sh-splash { overflow: hidden; } /* the deck clips; the page inside scrolls both ways */
+.sh-page { flex: 1 1 auto; min-height: 0; min-width: 0; overflow: auto; overflow-x: auto; overflow-y: auto; padding: 24px clamp(16px, 5vw, 64px); }
+.sh-splash .sh-foot { flex: none; padding: 10px clamp(16px, 5vw, 64px); border-top: 1px solid var(--sh-line); }
+.sh-pages-keys { margin-left: auto; color: var(--sh-dim); font: 13px/1.35 var(--sh-plain); white-space: nowrap; }
+.sh-pages-keys kbd { margin: 0 2px; }
+.sh-dots { display: flex; gap: 2px; margin-left: 8px; }
+.sh-panel .sh-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: radial-gradient(circle, var(--sh-line) 0 4px, transparent 5px); }
+.sh-panel .sh-dots button[aria-current] { background: radial-gradient(circle, var(--sh-lead) 0 5px, transparent 6px); }
+
+.sh-hall { border-collapse: collapse; font: 15px/1.35 var(--sh-plain); font-variant-numeric: tabular-nums; }
+.sh-hall :is(th, td) { padding: 0 12px; text-align: right; white-space: pre; }
+.sh-hall :is(th, td):nth-child(2) { text-align: center; }
+.sh-hall th { font-weight: 400; color: var(--sh-dim); border-bottom: 1px solid var(--sh-line); }
+.sh-hall .sh-blank { color: var(--sh-line); }
+.sh-hall .sh-lit { color: var(--sh-ground); background: var(--sh-cool); }
+
+.sh-wheels { display: flex; gap: 14px; }
+.sh-wheel { display: flex; flex-direction: column; align-items: center; gap: 6px; touch-action: none; }
+.sh-wheel b { width: 76px; font: 400 56px/84px var(--sh-plain); text-align: center; border: 1px solid var(--sh-line); border-radius: var(--sh-round); background: var(--sh-ground); }
+.sh-wheel.sh-on b { border-color: var(--sh-lead); color: var(--sh-lead); }
+.sh-panel .sh-wheel button { width: 76px; min-height: 40px; padding: 0; }
+.sh-panel .sh-score { font: 30px/1.1 var(--sh-plain); font-variant-numeric: tabular-nums; }
+
+.sh-shelf { list-style: none; margin: 0; padding: 0; width: min(760px, 100%); display: grid; gap: 6px; }
+.sh-shelf li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+.sh-shelf li.sh-small { display: block; text-align: center; }
+.sh-panel .sh-open { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline; text-align: left; }
+.sh-open strong { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-open span, .sh-open time { font-size: 15px; color: var(--sh-dim); }
+.sh-shelf .sh-on .sh-open { border-color: var(--sh-lead); }
+.sh-tray { width: min(760px, 100%); display: grid; gap: 8px; justify-items: start; }
+.sh-tray:empty { display: none; }
+.sh-tray textarea { width: 100%; resize: vertical; overflow-wrap: anywhere; }
+
+/* ── the music bar ── */
+.mb { position: fixed; inset: auto 0 0 0; z-index: 40; min-height: 34px; display: flex; align-items: center; gap: 10px; padding: 4px max(12px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); font: 12px/1.35 var(--sh-plain); color: var(--sh-ink); background: var(--sh-card); border-top: 1px solid var(--sh-line); user-select: none; -webkit-user-select: none; }
+.mb-note { color: var(--sh-lead); font-size: 14px; animation: mb-bob 0.8s ease-in-out infinite alternate; }
+.mb-late { animation-delay: 0.4s; }
+@keyframes mb-bob { to { transform: translateY(-5px); } }
+.mb-title, .mb-album { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-title { max-width: 34vw; color: var(--sh-cool); }
+.mb-album { max-width: 22vw; color: var(--sh-dim); }
+.mb-tags { flex: none; display: inline-flex; align-items: baseline; gap: 6px; }
+.mb-tags:empty { display: none; }
+.mb i { font-style: normal; }
+.mb-serial { color: var(--sh-dim); }
+.mb-roman { letter-spacing: 0.08em; }
+/* α β γ are small glyphs and vanish at this size in a monospace face. */
+.mb-greek { font: 600 1.35em/1 'Segoe UI Symbol', 'Cambria Math', 'DejaVu Sans', 'Noto Sans Symbols 2', serif; }
+.mb-gap { flex: 1 1 auto; }
+.mb-services { display: flex; gap: 4px; }
+.mb button { font: inherit; color: var(--sh-ink); background: var(--sh-ground); border: 1px solid var(--sh-line); border-radius: var(--sh-round); padding: 2px 7px; cursor: pointer; white-space: nowrap; }
+.mb button:hover:not(:disabled) { border-color: var(--sh-lead); }
+.mb button:disabled { opacity: 0.38; cursor: default; }
+.mb label { display: inline-flex; align-items: center; gap: 4px; }
+.mb input[type=range] { width: 72px; height: 14px; accent-color: var(--sh-lead); cursor: pointer; }
+
+@media (max-width: 900px) {
+  .mb { flex-wrap: wrap; gap: 4px 8px; }
+  .mb-title { max-width: 56vw; }
+  .mb-album { max-width: 26vw; }
+  .sh-panel .sh-open { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .mb { flex-wrap: wrap; }
+  .mb button { min-height: 36px; min-width: 40px; }
+  .mb input[type=range] { height: 26px; width: 92px; }
+  .sh-panel button { min-height: 44px; }
+  .sh-panel .sh-dots button { width: 32px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .mb-note { animation: none; } }
+
+/* v0.52 splash art compose (gemini) */
+/* splash-art.css � v0.52 art+prose layout for splash, tutorial, and honesty pages (staged by gemini)
+ *
+ * Designed to fit cleanly inside 1280x720 with zero new chrome or buttons:
+ *   - Two-column .sh-split (illustration on the left, plain-English prose on the right)
+ *   - Image height capped so header + text + image + footer + music bar fit in 720px without clipping
+ *   - Collapses cleanly to a single column below 860px
+ */
+
+.sh-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 44%) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 100%;
+}
+
+.sh-split--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 44%);
+}
+
+.sh-split--flip .sh-art {
+  order: 2;
+}
+
+.sh-art {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sh-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(430px, calc(100vh - var(--sh-bar, 36px) - 210px));
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--sh-line, #3b4a5f);
+  box-shadow: 0 10px 28px rgba(4, 8, 16, 0.55);
+  background: var(--sh-card, #141e2e);
+}
+
+/* Graceful fallback to plain prose when an art figure is absent or fails to load */
+.sh-split:not(:has(.sh-art)),
+.sh-split.sh-no-art {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.sh-art figcaption {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--sh-dim, #b3a98f);
+  font-style: italic;
+}
+
+.sh-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sh-prose h2 {
+  margin: 0 0 4px;
+}
+
+.sh-prose p {
+  margin: 0;
+  max-width: 56ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .sh-split,
+  .sh-split--flip {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .sh-split--flip .sh-art {
+    order: 0;
+  }
+  .sh-art img {
+    max-height: 280px;
+  }
+}

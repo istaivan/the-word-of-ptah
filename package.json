@@ -1,0 +1,50 @@
+{
+  "name": "the-word-of-ptah",
+  "productName": "The Word of Ptah",
+  "version": "0.56.0",
+  "description": "The Word of Ptah: Evercookie Saga III. A visit, one word, and what the world pays to stop being itself. Honest AI Jam (theme: WE COME IN PEACE (PROBABLY)).",
+  "author": "Douglas P. Stoothoff",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable dir"
+  },
+  "devDependencies": {
+    "@electron/asar": "^3.4.1",
+    "electron": "43.9.2",
+    "electron-builder": "^26.15.3",
+    "playwright-core": "^1.56.0"
+  },
+  "build": {
+    "appId": "com.stoothoff.thewordofptah",
+    "productName": "The Word of Ptah",
+    "copyright": "(c) 2026 Douglas P. Stoothoff",
+    "electronVersion": "43.9.2",
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**",
+      "live/**",
+      "!live/assets/music/*.ogg",
+      "VERSION",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "portable",
+        "dir"
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "TheWordOfPtah-v${version}-win64.exe"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+/* splash-art.css — v0.52 art+prose layout for splash, tutorial, and honesty pages (staged by gemini)
+ *
+ * Designed to fit cleanly inside 1280x720 with zero new chrome or buttons:
+ *   - Two-column .sh-split (illustration on the left, plain-English prose on the right)
+ *   - Image height capped so header + text + image + footer + music bar fit in 720px without clipping
+ *   - Collapses cleanly to a single column below 860px
+ */
+
+.sh-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 44%) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 100%;
+}
+
+.sh-split--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 44%);
+}
+
+.sh-split--flip .sh-art {
+  order: 2;
+}
+
+.sh-art {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sh-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(430px, calc(100vh - var(--sh-bar, 36px) - 210px));
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--sh-line, #3b4a5f);
+  box-shadow: 0 10px 28px rgba(4, 8, 16, 0.55);
+  background: var(--sh-card, #141e2e);
+}
+
+/* Graceful fallback to plain prose when an art figure is absent or fails to load */
+.sh-split:not(:has(.sh-art)),
+.sh-split.sh-no-art {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+/* H11/H12 "one bar three ways" visual reading: Report vs. Real vs. Core (pure décor, zero buttons) */
+.sh-bar-key {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--sh-line, #3b4a5f);
+  border-radius: 4px;
+  background: var(--sh-card, #141e2e);
+  max-width: 52ch;
+}
+
+.sh-bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sh-ground, #0d1420);
+  border: 1px solid var(--sh-line, #3b4a5f);
+  margin-bottom: 8px;
+}
+
+.sh-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 56%;
+  background: var(--sh-cool, #7fd0c8);
+  opacity: 0.85;
+}
+
+.sh-bar-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+}
+
+.sh-bar-mark--real { left: 42%; background: var(--sh-ink, #efe6d2); }
+.sh-bar-mark--core { left: 78%; background: var(--sh-lead, #e3b04b); }
+
+.sh-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--sh-dim, #b3a98f);
+}
+
+.sh-bar-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border-radius: 1px;
+  background: var(--c, currentColor);
+}
+
+.sh-art figcaption {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--sh-dim, #b3a98f);
+  font-style: italic;
+}
+
+.sh-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sh-prose h2 {
+  margin: 0 0 4px;
+}
+
+.sh-prose p {
+  margin: 0;
+  max-width: 56ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .sh-split,
+  .sh-split--flip {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .sh-split--flip .sh-art {
+    order: 0;
+  }
+  .sh-art img {
+    max-height: 280px;
+  }
+}

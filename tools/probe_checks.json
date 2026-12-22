@@ -1,0 +1,22 @@
+{
+  "note": "What the packed Windows build must report before the probe step may pass: the rules, every piece that was packed, and the outbound links. One edit changes the gate.",
+  "required": [
+    "likeness_contract",
+    "determinism",
+    "leave_is_silent",
+    "speak_changes",
+    "one_choice_only",
+    "likeness_reported",
+    "journey_ends",
+    "page_loads",
+    "orbit",
+    "ground",
+    "plate",
+    "plate_fits",
+    "forth",
+    "faces",
+    "recordings",
+    "cabinet",
+    "listen_ipc"
+  ]
+}

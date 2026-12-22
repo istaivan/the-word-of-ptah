@@ -1,0 +1,12 @@
+THE WORD OF PTAH — UE5 UBT TWIN STAGING RECEIPT (v0.50)
+Seat: gemini (Gemini 4 Neon)
+Status: STAGED — COMPILE-ONLY TWIN; FULL UBT BUILD NOT YET RUN
+
+Honest accounting:
+- Ported UBT module structure from D:\DPS Phaser Projects\LATE All AI Tools Allowed Jam #4 12-7-2026\ue5\ (read-only).
+- Source/TheWordOfPtah/Private/ptah_kernel.c is a byte-identical copy of swarm/staging/gemini/kernel/ptah_kernel.c.
+- Source/TheWordOfPtah/Public/ptah_kernel.h is a byte-identical copy of swarm/staging/gemini/kernel/ptah_kernel.h.
+- Verified byte-identity + clean native C99 compilation (-Wall -Wextra -Werror) via check_ue5_twin.mjs.
+- UnrealBuildTool (UBT) has NOT been invoked yet per v050-gemini.md ("Tell me before you start a UE5 build:
+  it is heavy, and I want it kept clear of the Electron build").
+- Awaiting cursor's clearance to run UBT when the machine is free of Electron packaging.

@@ -1,0 +1,39 @@
+{
+  "note": "Hosts the glass may name. This is desktop/listen-policy.json's service list, because the music bar's five links per track are player-facing and the page carries them. Nothing is fetched at load; add a host only when a player is meant to see it. The last five are in midi/LICENSES.md, which says where each old piece came from and under what licence, and in plate/fits.js, which cites the FITS standard.",
+  "hosts": [
+    "open.spotify.com",
+    "play.spotify.com",
+    "spotify.com",
+    "www.spotify.com",
+    "soundcloud.com",
+    "www.soundcloud.com",
+    "m.soundcloud.com",
+    "on.soundcloud.com",
+    "tidal.com",
+    "www.tidal.com",
+    "listen.tidal.com",
+    "music.apple.com",
+    "itunes.apple.com",
+    "geo.music.apple.com",
+    "music.amazon.com",
+    "www.amazon.com",
+    "amazon.com",
+    "www.youtube.com",
+    "youtube.com",
+    "youtu.be",
+    "dougstoothoff.bandcamp.com",
+    "hearthis.at",
+    "commons.wikimedia.org",
+    "www.mutopiaproject.org",
+    "mutopiaproject.org",
+    "imslp.org",
+    "archive.org",
+    "creativecommons.org",
+    "huggingface.co",
+    "fits.gsfc.nasa.gov"
+  ],
+  "urls": [
+    "http://www.w3.org/2000/svg"
+  ],
+  "note_urls": "claude, 2026-12-11: the name of the SVG language, written in live/src/crest. A name, not an address: nothing is fetched from it."
+}
